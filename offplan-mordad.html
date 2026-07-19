@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اف‌پلن مرداد ۱۴۰۵ — بیمه‌بازار</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#E8A020;--gold-l:#F5C04A;--gold-d:#B87D18;
+  --dark:#0D0D0D;--dark2:#161616;--dark3:#1F1F1F;--dark4:#2A2A2A;--dark5:#333;
+  --tx:#F0F0F0;--tx2:#A0A0A0;--tx3:#555;
+  --green-bg:#1A3A24;--green-t:#5EBC7A;
+  --red-bg:#3A1A1A;--red-t:#E07070;
+  --amber-bg:#2A1A00;
+}
+body{font-family:system-ui,-apple-system,Tahoma,sans-serif;background:var(--dark);color:var(--tx);min-height:100vh;direction:rtl}
+
+/* TOPBAR */
+.topbar{background:var(--dark2);border-bottom:1px solid var(--dark4);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:50}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:18px;height:18px}
+.logo-text{font-size:16px;font-weight:800;color:var(--gold);letter-spacing:.3px}
+.logo-sub{font-size:10px;color:var(--tx2);margin-top:1px}
+.user-pill{display:flex;align-items:center;gap:8px;background:var(--dark3);border:1px solid var(--dark4);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12px;color:var(--tx2);transition:all .15s}
+.user-pill:hover{border-color:var(--gold);color:var(--gold)}
+.user-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* MAIN */
+.main{max-width:900px;margin:0 auto;padding:20px 16px}
+
+/* SELECT USER SCREEN */
+.screen{display:none}
+.screen.active{display:block}
+
+.welcome-card{background:var(--dark2);border:1px solid var(--gold-d);border-radius:14px;padding:28px;text-align:center;margin-bottom:20px}
+.welcome-title{font-size:22px;font-weight:800;color:var(--gold);margin-bottom:6px}
+.welcome-sub{font-size:13px;color:var(--tx2);line-height:1.6}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:20px}
+.rule-box{background:var(--dark3);border-radius:10px;padding:12px;text-align:center}
+.rule-val{font-size:24px;font-weight:800;color:var(--gold)}
+.rule-lbl{font-size:11px;color:var(--tx2);margin-top:3px}
+
+.task-select-block{background:var(--dark2);border:1px solid var(--dark4);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.task-select-hdr{padding:10px 16px;background:var(--dark3);border-bottom:1px solid var(--dark4);font-size:12px;font-weight:700;color:var(--gold);display:flex;align-items:center;justify-content:space-between}
+.members-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:12px}
+.member-select-btn{background:var(--dark3);border:1px solid var(--dark4);border-radius:9px;padding:11px 14px;cursor:pointer;text-align:right;transition:all .15s;display:flex;align-items:center;gap:10px}
+.member-select-btn:hover{border-color:var(--gold);background:var(--amber-bg)}
+.member-select-btn.done{border-color:var(--green-t);background:var(--green-bg)}
+.member-select-btn.done .ms-name{color:var(--green-t)}
+.ms-avatar{width:34px;height:34px;border-radius:50%;background:var(--dark4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--gold);flex-shrink:0}
+.ms-name{font-size:12px;font-weight:600;color:var(--tx)}
+.ms-count{font-size:10px;color:var(--tx2);margin-top:2px}
+
+/* CALENDAR SCREEN */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.cal-user{font-size:16px;font-weight:800;color:var(--gold)}
+.cal-task{font-size:12px;color:var(--tx2);margin-top:2px}
+.quota-bar{background:var(--dark3);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.quota-txt{font-size:13px;color:var(--tx2)}
+.quota-txt strong{color:var(--gold);font-size:16px}
+.quota-dots{display:flex;gap:5px}
+.q-dot{width:12px;height:12px;border-radius:3px;border:1px solid var(--dark4);background:var(--dark4);transition:all .2s}
+.q-dot.filled{background:var(--gold);border-color:var(--gold)}
+
+.month-grid{background:var(--dark2);border:1px solid var(--dark4);border-radius:12px;padding:14px;margin-bottom:16px}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px}
+.wd{text-align:center;font-size:10px;color:var(--tx3);font-weight:600;padding:4px 0}
+.wd.fri{color:var(--gold-d)}
+.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day-cell{aspect-ratio:1;border-radius:7px;border:1px solid var(--dark4);background:var(--dark3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;cursor:pointer;transition:all .12s;position:relative;color:var(--tx2)}
+.day-cell:hover:not(.blocked):not(.selected):not(.maxed){border-color:var(--gold);color:var(--gold)}
+.day-cell.selected{background:var(--gold);border-color:var(--gold);color:var(--dark);font-weight:800}
+.day-cell.blocked{background:var(--red-bg);border-color:#5A2A2A;color:var(--red-t);cursor:not-allowed}
+.day-cell.blocked::after{content:'✗';position:absolute;font-size:8px;bottom:2px;left:0;right:0;text-align:center;color:var(--red-t);opacity:.7}
+.day-cell.maxed{opacity:.35;cursor:not-allowed}
+.day-cell.friday{color:var(--gold-d);border-color:#3A2800}
+.day-cell.friday.selected{color:var(--dark)}
+.day-cell.empty{border:none;background:transparent;cursor:default}
+.day-cell .who{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:7px;color:var(--red-t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx2)}
+.leg-box{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+
+.save-bar{background:var(--dark2);border:1px solid var(--gold-d);border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.save-info{font-size:13px;color:var(--tx2)}
+.save-info strong{color:var(--gold)}
+.btn-row{display:flex;gap:8px}
+.btn{padding:9px 20px;font-size:13px;border-radius:8px;border:1px solid var(--dark4);cursor:pointer;font-family:inherit;font-weight:700;transition:all .15s}
+.btn-gold{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-ghost{background:transparent;color:var(--tx2);border-color:var(--dark4)}
+.btn-ghost:hover{background:var(--dark3);color:var(--tx)}
+.btn-sm{padding:6px 14px;font-size:12px}
+
+/* SUMMARY SCREEN */
+.summary-header{background:var(--dark2);border:1px solid var(--gold-d);border-radius:12px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.progress-wrap{flex:1;min-width:200px}
+.progress-label{font-size:12px;color:var(--tx2);margin-bottom:6px;display:flex;justify-content:space-between}
+.progress-bar{height:6px;background:var(--dark4);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .4s}
+.result-block{background:var(--dark2);border:1px solid var(--dark4);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.result-task-hdr{padding:9px 16px;background:var(--dark3);border-bottom:1px solid var(--dark4);font-size:12px;font-weight:700;color:var(--gold)}
+.result-rows{padding:10px 14px}
+.result-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--dark3)}
+.result-row:last-child{border-bottom:none}
+.r-avatar{width:30px;height:30px;border-radius:50%;background:var(--dark4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--gold);flex-shrink:0}
+.r-info{flex:1}
+.r-name{font-size:12px;font-weight:600;color:var(--tx)}
+.r-days{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.r-day{background:var(--amber-bg);border:1px solid var(--gold-d);border-radius:4px;padding:1px 7px;font-size:11px;color:var(--gold);font-weight:700}
+.r-empty{font-size:11px;color:var(--tx3)}
+.edit-btn{background:transparent;border:1px solid var(--dark4);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--tx2);cursor:pointer;font-family:inherit;transition:all .15s}
+.edit-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* MODAL export */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:200;display:none}
+.modal-bg.open{display:flex}
+.modal{background:var(--dark2);border:1px solid var(--gold-d);border-radius:14px;padding:24px;width:440px;max-width:95vw}
+.modal-title{font-size:15px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--tx2);margin-bottom:14px}
+textarea{width:100%;height:220px;background:var(--dark3);border:1px solid var(--dark4);border-radius:8px;color:var(--tx);font-family:monospace;font-size:11px;padding:10px;resize:none;outline:none;direction:rtl}
+
+@media(max-width:500px){
+  .members-grid{grid-template-columns:1fr 1fr}
+  .days-grid{gap:3px}
+  .day-cell{font-size:11px;border-radius:5px}
+  .topbar{padding:0 12px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 18 18" fill="none">
+        <path d="M9 1L17 4.5V10C17 14 13.5 17 9 18C4.5 17 1 14 1 10V4.5L9 1Z" fill="#0D0D0D"/>
+        <path d="M5 9.5L7.5 12L13 6.5" stroke="#0D0D0D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-text">اف‌پلن</div>
+      <div class="logo-sub">مرداد ۱۴۰۵ · بیمه‌بازار Night Support</div>
+    </div>
+  </div>
+  <div class="user-pill" onclick="goHome()" id="topbar-user" style="display:none">
+    <div class="user-dot"></div>
+    <span id="topbar-name">—</span>
+    <span style="color:var(--tx3)">|</span>
+    <span style="font-size:11px">تغییر</span>
+  </div>
+</div>
+
+<!-- SCREEN 1: انتخاب نفر -->
+<div class="main">
+<div class="screen active" id="screen-home">
+  <div class="welcome-card">
+    <div class="welcome-title">انتخاب روزهای اف — مرداد ۱۴۰۵</div>
+    <div class="welcome-sub">اسمت رو پیدا کن و ۶ روز اف‌ات رو انتخاب کن.<br>هر روز فقط یه نفر از هر تسک می‌تونه اف باشه.</div>
+    <div class="rules">
+      <div class="rule-box"><div class="rule-val">۶</div><div class="rule-lbl">روز اف هر نفر</div></div>
+      <div class="rule-box"><div class="rule-val">۳۱</div><div class="rule-lbl">روز ماه</div></div>
+      <div class="rule-box"><div class="rule-val">۱</div><div class="rule-lbl">نفر از هر تسک در روز</div></div>
+    </div>
+  </div>
+  <div style="text-align:left;margin-bottom:10px">
+    <button class="btn btn-ghost btn-sm" onclick="refreshData()">🔄 به‌روزرسانی</button>
+  </div>
+  <div id="home-tasks"></div>
+</div>
+
+<!-- SCREEN 2: انتخاب روز -->
+<div class="screen" id="screen-cal">
+  <div class="cal-header">
+    <div>
+      <div class="cal-user" id="cal-name"></div>
+      <div class="cal-task" id="cal-task"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="goHome()">← بازگشت</button>
+  </div>
+
+  <div class="quota-bar">
+    <div>
+      <div class="quota-txt">انتخاب شده: <strong id="sel-count">0</strong> از ۶ روز</div>
+    </div>
+    <div class="quota-dots" id="quota-dots"></div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-item"><div class="leg-box" style="background:var(--gold)"></div>روز انتخابی تو</div>
+    <div class="leg-item"><div class="leg-box" style="background:var(--red-bg);border:1px solid #5A2A2A"></div>ظرفیت پر (نفر دیگه‌ای گرفته)</div>
+    <div class="leg-item"><div class="leg-box" style="background:var(--dark3);border:1px solid #3A2800"></div>جمعه</div>
+  </div>
+
+  <div class="month-grid">
+    <div class="weekdays">
+      <div class="wd">ش</div><div class="wd">ی</div><div class="wd">د</div>
+      <div class="wd">س</div><div class="wd">چ</div><div class="wd">پ</div>
+      <div class="wd fri">ج</div>
+    </div>
+    <div class="days-grid" id="days-grid"></div>
+  </div>
+
+  <div class="save-bar">
+    <div class="save-info">
+      <span id="save-status">۰ روز انتخاب شده</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" onclick="clearSel()">پاک کردن</button>
+      <button class="btn btn-gold" id="save-btn" onclick="saveSelection()">ذخیره اف‌پلن</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: نتیجه کلی -->
+<div class="screen" id="screen-summary">
+  <div class="summary-header">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>پیشرفت کل</span>
+        <span id="prog-txt">0 از 28 نفر</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" onclick="goHome()">انتخاب نفر</button>
+      <button class="btn btn-gold btn-sm" onclick="showExport()">خروجی متن</button>
+    </div>
+  </div>
+  <div id="summary-container"></div>
+</div>
+</div>
+
+<!-- Export Modal -->
+<div class="modal-bg" id="export-modal">
+  <div class="modal">
+    <div class="modal-title">خروجی اف‌پلن مرداد ۱۴۰۵</div>
+    <div class="modal-sub">کپی کن، توی شیت یا واتساپ بذار</div>
+    <textarea id="export-text" readonly></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-gold btn-sm" onclick="copyExport()">کپی همه</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('export-modal').classList.remove('open')">بستن</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const QUOTA=6;
+const DAYS=31;
+// مرداد ۱۴۰۵ روز اول = شنبه (col 0)
+const START_COL=0;
+
+const members=[
+  {id:1,name:'Samira Sadeghi',task:'Sodoor',ini:'SS'},
+  {id:2,name:'Maryam Taghavi',task:'Sodoor',ini:'MT'},
+  {id:3,name:'Marziye Shahsavand',task:'Sodoor',ini:'MS'},
+  {id:4,name:'Mohadese Garivani',task:'Sodoor',ini:'MG'},
+  {id:5,name:'AmirReza Asadi',task:'Sodoor',ini:'AA'},
+  {id:6,name:'Hamed Mollahassani',task:'Sodoor',ini:'HM'},
+  {id:7,name:'Kasra Shiri Shamsi',task:'Sodoor',ini:'KS'},
+  {id:8,name:'Paria Akhoondi',task:'Sodoor',ini:'PA'},
+  {id:9,name:'Sheyda Atashi',task:'Support',ini:'SA'},
+  {id:10,name:'Hediye Rashidian',task:'Support',ini:'HR'},
+  {id:11,name:'Hediye Mansouri',task:'Support',ini:'HM'},
+  {id:12,name:'Arta Pasha',task:'Support',ini:'AP'},
+  {id:13,name:'Abtin Soroodi',task:'Support',ini:'AS'},
+  {id:14,name:'Samaneh Mohammadi',task:'Support',ini:'SM'},
+  {id:15,name:'Aram Peyravi',task:'Support',ini:'AP'},
+  {id:16,name:'Erfan Masihi',task:'Support',ini:'EM'},
+  {id:17,name:'Mohammadreza Ghasemi',task:'Support',ini:'MG'},
+  {id:18,name:'Mohammad Parsa Armannia',task:'Support',ini:'MA'},
+];
+const tasks=['Sodoor','Support'];
+
+// === اتصال به Google Sheet ===
+// این لینک رو بعد از Deploy کردن اسکریپت (مرحله بعدی) اینجا جایگزین کنید
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwYccBvUxRkYprEi-c3zB7OgUgw2PYCaid1uaUSgpa2gtz67FSi_fRwWwBTTAkKThxM/exec';
+
+let selections={};
+let currentMemberId=null;
+let tempSel=[];
+
+async function loadSelections(){
+  try{
+    const res=await fetch(SCRIPT_URL);
+    const data=await res.json();
+    selections=data||{};
+  }catch(err){
+    console.error('خطا در دریافت اطلاعات:',err);
+    showToast('خطا در اتصال به سرور ⚠️');
+  }
+}
+
+async function saveToSheet(memberId,days){
+  // از text/plain استفاده می‌کنیم تا مرورگر درخواست preflight نفرسته (محدودیت Apps Script)
+  const res=await fetch(SCRIPT_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({memberId,days})
+  });
+  return res.json();
+}
+
+async function refreshData(){
+  showToast('در حال به‌روزرسانی...');
+  await loadSelections();
+  const active=document.querySelector('.screen.active').id;
+  if(active==='screen-home')renderHome();
+  if(active==='screen-summary')renderSummary();
+  if(active==='screen-cal')renderCal();
+  showToast('به‌روز شد ✓');
+}
+
+function isFriday(d){return (START_COL+d-1)%7===6}
+
+function getTaskOccupant(task,day,excludeId=null){
+  return members.find(m=>m.task===task&&m.id!==excludeId&&(selections[m.id]||[]).includes(day));
+}
+
+// --- HOME ---
+async function goHome(){
+  showScreen('screen-home');
+  await loadSelections();
+  renderHome();
+  document.getElementById('topbar-user').style.display='none';
+}
+
+function renderHome(){
+  const c=document.getElementById('home-tasks');
+  c.innerHTML='';
+  tasks.forEach(task=>{
+    const tm=members.filter(m=>m.task===task);
+    if(!tm.length)return;
+    const done=tm.filter(m=>(selections[m.id]||[]).length===QUOTA).length;
+    const div=document.createElement('div');
+    div.className='task-select-block';
+    div.innerHTML=`
+      <div class="task-select-hdr">
+        <span>${task}</span>
+        <span style="font-size:11px;color:${done===tm.length?'var(--green-t)':'var(--tx2)'}">${done}/${tm.length} تکمیل</span>
+      </div>
+      <div class="members-grid" id="mg-${task.replace(/[^a-z0-9]/gi,'_')}"></div>`;
+    c.appendChild(div);
+    const mg=document.getElementById('mg-'+task.replace(/[^a-z0-9]/gi,'_'));
+    tm.forEach(m=>{
+      const days=selections[m.id]||[];
+      const done2=days.length===QUOTA;
+      const btn=document.createElement('div');
+      btn.className='member-select-btn'+(done2?' done':'');
+      btn.innerHTML=`
+        <div class="ms-avatar">${m.ini}</div>
+        <div>
+          <div class="ms-name">${m.name}</div>
+          <div class="ms-count">${done2?'✓ تکمیل شد':days.length+' از '+QUOTA+' روز'}</div>
+        </div>`;
+      btn.onclick=()=>openCal(m.id);
+      mg.appendChild(btn);
+    });
+  });
+
+  // Summary link
+  const done=members.filter(m=>(selections[m.id]||[]).length===QUOTA).length;
+  const existing=document.getElementById('home-summary-btn');
+  if(existing)existing.remove();
+  if(done>0){
+    const sb=document.createElement('div');
+    sb.id='home-summary-btn';
+    sb.style.cssText='text-align:center;margin-top:16px';
+    sb.innerHTML=`<button class="btn btn-gold" onclick="showSummary()">مشاهده نتیجه کلی (${done} نفر تکمیل کردن)</button>`;
+    document.getElementById('home-tasks').appendChild(sb);
+  }
+}
+
+// --- CALENDAR ---
+async function openCal(memberId){
+  currentMemberId=memberId;
+  showToast('در حال بارگذاری...');
+  await loadSelections();
+  tempSel=[...(selections[memberId]||[])];
+  const m=members.find(x=>x.id===memberId);
+  document.getElementById('cal-name').textContent=m.name;
+  document.getElementById('cal-task').textContent=m.task+' · مرداد ۱۴۰۵';
+  document.getElementById('topbar-name').textContent=m.name;
+  document.getElementById('topbar-user').style.display='flex';
+  renderCal();
+  showScreen('screen-cal');
+}
+
+function renderCal(){
+  const grid=document.getElementById('days-grid');
+  grid.innerHTML='';
+  const m=members.find(x=>x.id===currentMemberId);
+
+  // empty cells for start col
+  for(let i=0;i<START_COL;i++){
+    const e=document.createElement('div');e.className='day-cell empty';grid.appendChild(e);
+  }
+
+  for(let d=1;d<=DAYS;d++){
+    const fri=isFriday(d);
+    const sel=tempSel.includes(d);
+    const occupant=getTaskOccupant(m.task,d,currentMemberId);
+    const blocked=!sel&&!!occupant;
+    const maxed=!sel&&tempSel.length>=QUOTA;
+
+    const cell=document.createElement('div');
+    let cls='day-cell';
+    if(sel)cls+=' selected';
+    else if(blocked)cls+=' blocked';
+    else if(maxed)cls+=' maxed';
+    if(fri)cls+=' friday';
+    cell.className=cls;
+    cell.textContent=d;
+
+    if(blocked&&occupant){
+      const who=document.createElement('div');
+      who.className='who';
+      who.textContent=occupant.ini;
+      cell.appendChild(who);
+    }
+
+    if(sel){
+      cell.onclick=()=>{tempSel=tempSel.filter(x=>x!==d);renderCal();updateQuota()};
+    } else if(!blocked&&!maxed){
+      cell.onclick=()=>{tempSel=[...tempSel,d].sort((a,b)=>a-b);renderCal();updateQuota()};
+    }
+    grid.appendChild(cell);
+  }
+  updateQuota();
+}
+
+function updateQuota(){
+  const n=tempSel.length;
+  document.getElementById('sel-count').textContent=n;
+  document.getElementById('save-status').textContent=n+' روز انتخاب شده'+(n===QUOTA?' ✓':'');
+  const dots=document.getElementById('quota-dots');
+  dots.innerHTML='';
+  for(let i=0;i<QUOTA;i++){
+    const d=document.createElement('div');
+    d.className='q-dot'+(i<n?' filled':'');
+    dots.appendChild(d);
+  }
+  const saveBtn=document.getElementById('save-btn');
+  saveBtn.disabled=n===0;
+  saveBtn.style.opacity=n===0?'.5':'1';
+}
+
+function clearSel(){tempSel=[];renderCal()}
+
+async function saveSelection(){
+  if(tempSel.length===0)return;
+  const saveBtn=document.getElementById('save-btn');
+  saveBtn.disabled=true;
+  const oldTxt=saveBtn.textContent;
+  saveBtn.textContent='در حال ذخیره...';
+  try{
+    await saveToSheet(currentMemberId,tempSel);
+    selections[currentMemberId]=tempSel;
+    showToast(tempSel.length===QUOTA?'اف‌پلن ذخیره شد ✓':'پیش‌نویس ذخیره شد');
+    goHome();
+  }catch(err){
+    console.error(err);
+    showToast('خطا در ذخیره ⚠️ دوباره امتحان کن');
+    saveBtn.disabled=false;
+    saveBtn.textContent=oldTxt;
+  }
+}
+
+// --- SUMMARY ---
+async function showSummary(){
+  showScreen('screen-summary');
+  showToast('در حال بارگذاری...');
+  await loadSelections();
+  renderSummary();
+}
+
+function renderSummary(){
+  const done=members.filter(m=>(selections[m.id]||[]).length===QUOTA).length;
+  document.getElementById('prog-txt').textContent=done+' از '+members.length+' نفر';
+  document.getElementById('prog-fill').style.width=Math.round(done/members.length*100)+'%';
+
+  const c=document.getElementById('summary-container');c.innerHTML='';
+  tasks.forEach(task=>{
+    const tm=members.filter(m=>m.task===task);if(!tm.length)return;
+    const div=document.createElement('div');div.className='result-block';
+    div.innerHTML=`<div class="result-task-hdr">${task}</div><div class="result-rows" id="rr-${task.replace(/[^a-z0-9]/gi,'_')}"></div>`;
+    c.appendChild(div);
+    const rc=document.getElementById('rr-'+task.replace(/[^a-z0-9]/gi,'_'));
+    tm.forEach(m=>{
+      const days=selections[m.id]||[];
+      const row=document.createElement('div');row.className='result-row';
+      row.innerHTML=`
+        <div class="r-avatar">${m.ini}</div>
+        <div class="r-info">
+          <div class="r-name">${m.name}</div>
+          <div class="r-days">${days.length?days.map(d=>`<span class="r-day">${d}</span>`).join(''):'<span class="r-empty">هنوز انتخاب نکرده</span>'}</div>
+        </div>
+        <button class="edit-btn" onclick="openCal(${m.id})">ویرایش</button>`;
+      rc.appendChild(row);
+    });
+  });
+}
+
+// --- EXPORT ---
+function showExport(){
+  let txt='اف‌پلن مرداد ۱۴۰۵ — بیمه‌بازار Night Support\n';
+  txt+='═══════════════════════════════\n\n';
+  tasks.forEach(task=>{
+    txt+=`▌ ${task}\n`;
+    members.filter(m=>m.task===task).forEach(m=>{
+      const d=selections[m.id]||[];
+      txt+=`  ${m.name}: ${d.length?d.join('، ')+'  ('+d.length+' روز)':'—'}\n`;
+    });
+    txt+='\n';
+  });
+  document.getElementById('export-text').value=txt;
+  document.getElementById('export-modal').classList.add('open');
+}
+
+function copyExport(){
+  const ta=document.getElementById('export-text');
+  ta.select();document.execCommand('copy');
+  showToast('کپی شد ✓');
+}
+
+// --- UTILS ---
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// INIT
+async function init(){
+  await loadSelections();
+  renderHome();
+}
+init();
+</script>
+</body>
+</html>
